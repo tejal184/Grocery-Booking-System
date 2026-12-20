@@ -1,0 +1,52 @@
+Code:
+[RemoteTestNG] detected TestNG version 7.12.0
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+Grocery website opened
+Page title: FreshKart Grocery
+Browser closed
+Grocery website opened
+Browser closed
+Grocery website opened
+Browser closed
+Grocery website opened
+Browser closed
+Grocery website opened
+Total products: 13
+Browser closed
+Grocery website opened
+Tomato -> Rs. 30
+Milk -> Rs. 55
+Rice -> Rs. 80
+Potato -> Rs. 25
+Onion -> Rs. 35
+Apple -> Rs. 120
+Banana -> Rs. 50
+Sugar -> Rs. 45
+Wheat -> Rs. 40
+Oil -> Rs. 150
+Bread -> Rs. 40
+Eggs -> Rs. 7
+Curd -> Rs. 35
+Browser closed
+Grocery website opened
+Browser closed
+Grocery website opened
+Browser closed
+Grocery website opened
+Browser closed
+Grocery website opened
+Browser closed
+Grocery website opened
+Browser closed
+Grocery website opened
+Browser closed
+Grocery website opened
+Browser closed
+
+===============================================
+FreshKart Grocery Booking Suite
+Total tests run: 13, Passes: 10, Failures: 3, Skips: 0
+===============================================
+
