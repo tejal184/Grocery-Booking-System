@@ -1,0 +1,12 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="FreshKart Grocery Booking Suite">
+    <test name="Grocery Regression Tests">
+        <classes>
+            <class name="com.grocery.HomePageTest"/>
+            <class name="com.grocery.GroceryCatalogTest"/>
+            <class name="com.grocery.CartQuantityTest"/>
+            <class name="com.grocery.BookingValidationTest"/>
+            <class name="com.grocery.BokingEndToEndTest"/>
+        </classes>
+    </test>
+</suite>

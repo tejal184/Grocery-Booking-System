@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FreshKart Grocery</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background: #f4f4f4;
+}
+
+h1 {
+  color: green;
+  text-align: center;
+}
+
+.search {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#searchBox {
+  padding: 10px;
+  width: 65%;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.product {
+  background: white;
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin: 10px;
+  display: inline-block;
+  width: 180px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+.product h3 {
+  color: #333;
+}
+
+.product p {
+  color: green;
+  font-weight: bold;
+}
+
+button {
+  background: green;
+  color: white;
+  padding: 8px 12px;
+  border: none;
+  cursor: pointer;
+  margin: 3px;
+  border-radius: 5px;
+}
+
+button:hover {
+  background: darkgreen;
+}
+
+.cart {
+  background: white;
+  padding: 20px;
+  margin-top: 25px;
+  border-radius: 10px;
+}
+
+#message {
+  color: green;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>FreshKart Grocery 🛒</h1>
+
+<div class="search">
+  <input
+    type="text"
+    id="searchBox"
+    placeholder="Search Grocery..."
+    oninput="searchProducts()"
+  >
+</div>
+
+<div id="products"></div>
+
+<div class="cart">
+
+<h2>My Cart 🛒</h2>
+
+<div id="cartItems">Cart is empty</div>
+
+<h3>
+Total Amount: Rs. <span id="total">0</span>
+</h3>
+
+<button onclick="checkout()">Checkout</button>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+// Product List
+
+let products = [
+  {name:"Tomato", price:30},
+  {name:"Milk", price:55},
+  {name:"Rice", price:80},
+  {name:"Potato", price:25},
+  {name:"Onion", price:35},
+  {name:"Apple", price:120},
+  {name:"Banana", price:50},
+  {name:"Sugar", price:45},
+  {name:"Wheat", price:40},
+  {name:"Oil", price:150},
+  {name:"Bread", price:40},
+  {name:"Eggs", price:7},
+  {name:"Curd", price:35}
+];
+
+let cart = {};
+
+// Display Products
+
+function displayProducts(list) {
+
+  let html = "";
+
+  list.forEach(p => {
+
+    html += `
+      <div class="product">
+
+        <h3>${p.name}</h3>
+
+        <p>Rs. ${p.price}</p>
+
+        <button onclick="addToCart('${p.name}')">
+          Add to Cart
+        </button>
+
+      </div>
+    `;
+
+  });
+
+  document.getElementById("products").innerHTML =
+    html || "No products found";
+
+}
+
+// Add to Cart
+
+function addToCart(name) {
+
+  cart[name] = (cart[name] || 0) + 1;
+
+  document.getElementById("message").innerText =
+    name + " added to cart";
+
+  updateCart();
+
+}
+
+// Change Quantity
+
+function changeQty(name, value) {
+
+  cart[name] += value;
+
+  if(cart[name] <= 0) {
+    delete cart[name];
+  }
+
+  updateCart();
+
+}
+
+// Update Cart
+
+function updateCart() {
+
+  let html = "";
+  let total = 0;
+
+  for(let name in cart) {
+
+    let product = products.find(p => p.name === name);
+
+    let amount = product.price * cart[name];
+
+    total += amount;
+
+    html += `
+      <p>
+        <b>${name}</b> -
+        Rs. ${product.price}
+
+        <button onclick="changeQty('${name}',-1)">
+          -
+        </button>
+
+        ${cart[name]}
+
+        <button onclick="changeQty('${name}',1)">
+          +
+        </button>
+
+        = Rs. ${amount}
+      </p>
+    `;
+
+  }
+
+  document.getElementById("cartItems").innerHTML =
+    html || "Cart is empty";
+
+  document.getElementById("total").innerText = total;
+
+}
+
+// Search Products
+
+function searchProducts() {
+
+  let value = document.getElementById("searchBox")
+    .value.toLowerCase();
+
+  let filtered = products.filter(p =>
+    p.name.toLowerCase().includes(value)
+  );
+
+  displayProducts(filtered);
+
+}
+
+// Checkout
+
+function checkout() {
+
+  if(Object.keys(cart).length === 0) {
+
+    document.getElementById("message").innerText =
+      "Your Cart is Empty!";
+
+  } else {
+
+    let total = document.getElementById("total").innerText;
+
+    document.getElementById("message").innerText =
+      "Order Placed Successfully! Total: Rs. " + total;
+
+    cart = {};
+
+    updateCart();
+
+  }
+
+}
+
+// Initial Display
+
+displayProducts(products);
+
+</script>
+
+</body>
+</html>
